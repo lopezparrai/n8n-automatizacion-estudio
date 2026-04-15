@@ -22,6 +22,8 @@ Tres triggers monitorean en tiempo real carpetas INBOX específicas en Google Dr
 ### 2. Procesamiento
 Un nodo Switch evalúa el tipo de archivo y ramifica el flujo:
 
+![Triggers y Procesamiento](docs/img/triggers_procesamiento.png)
+
 | Tipo de archivo | Procesamiento |
 |---|---|
 | 📄 PDF | Descarga binaria → extracción de texto |
@@ -36,6 +38,9 @@ Dos agentes procesan el texto en paralelo:
 - **Agente 2 → Guión de podcast:** estilo conversacional y dinámico. Procesado por **OpenAI TTS** para generar audio MP3 en alta definición.
 
 ### 4. Entrega y archivo
+
+![Agentes IA y Entrega](docs/img/agentes_entrega.png)
+
 - 📨 Notificación vía **Telegram** con el podcast listo y link al apunte.
 - 📊 Registro de trazabilidad en Google Sheets (`Estudio_Tracker_2026`): fecha, materia, tipo y links a los recursos generados.
 - 🗂️ Material original movido a carpeta ARCHIVE.
@@ -72,14 +77,23 @@ n8n-automatizacion-estudio/
 ├── workflow/
 │   └── workflow.json          # Workflow exportado desde n8n
 ├── docs/
-│   ├── explicacion.pdf        # Documentación técnica del proyecto
-│   └── img/                   # Capturas del workflow
-│       ├── triggers.png
-│       ├── procesamiento.png
-│       ├── agentes_ia.png
-│       └── entrega_archivo.png
+│   ├── project_report.pdf     # Documentación técnica del proyecto
+│   └── img/
+│       ├── triggers_procesamiento.png
+│       └── agentes_entrega.png
 └── README.md
 ```
+
+---
+
+## 🔧 Configuración
+
+Al importar el workflow en n8n, reemplazar los siguientes placeholders:
+
+- `YOUR_FOLDER_AM_INBOX` → URL de tu carpeta INBOX de la materia 1
+- `YOUR_FOLDER_ST_INBOX` → URL de tu carpeta INBOX de la materia 2
+- `YOUR_FOLDER_DMD_INBOX` → URL de tu carpeta INBOX de la materia 3
+- `YOUR_SPREADSHEET_ID` → ID de tu Google Sheets de tracking
 
 ---
 
